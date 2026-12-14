@@ -1,36 +1,26 @@
 # Projetos Arduino
 
-Coleção de experimentos de prototipagem embarcada desenvolvidos com Arduino. Os projetos exploram leitura de sensores, controle de displays, comunicação serial e integração com aplicações externas.
+Colecao de experimentos de prototipagem embarcada desenvolvidos com Arduino.
 
 ## Projetos
 
-| Projeto | Aplicação | Entradas | Saídas |
+| Projeto | Aplicacao | Entradas | Saidas |
 |---|---|---|---|
-| [Monitor de distância](#1-monitor-de-distancia) | Avaliação visual da proximidade de um objeto | Sensor ultrassônico HC-SR04 | LCD 16x2, display de 7 segmentos e porta serial |
-| [Display UEPB](#2-display-uepb) | Demonstração de multiplexação em display de 7 segmentos | Nenhuma | Exibição de `UEPB` em display de 4 dígitos |
-| [Display conectado ao servidor](#3-display-conectado-ao-servidor) | Apresentação de conteúdo armazenado em servidor | Banco de dados por HTTP | LCD 16x2 |
+| [Monitor de distancia](#1-monitor-de-distancia) | Avaliacao visual da proximidade de um objeto | Sensor ultrassonico HC-SR04 | LCD 16x2, display de 7 segmentos e porta serial |
+| [Display UEPB](#2-display-uepb) | Demonstracao de multiplexacao em display de 7 segmentos | Nenhuma | Letras `UEPB` em display de 4 digitos |
+| [Display conectado ao servidor](#3-display-conectado-ao-servidor) | Apresentacao de conteudo armazenado em servidor | Banco de dados por HTTP | LCD 16x2 |
+| [Carro autonomo](#4-carro-autonomo) | Movimentacao aleatoria com evitacao de colisao | Sensor ultrassonico, potenciometro e botao | Dois motores, LEDs frontais, de freio e de seta |
 
 ---
 
 ## 1. Monitor de distancia
 
-Um sistema de monitoramento que usa um sensor ultrassônico para medir a distância entre o Arduino e um objeto. A informação é convertida em faixas de segurança e apresentada simultaneamente no LCD e no display de 7 segmentos.
-
-### Imagens
-
-<p align="center">
-  <img src="./Monitor-Distancia/circuit.jpg" alt="Circuito do monitor de distancia" width="520">
-</p>
-
-<p align="center">
-  <img src="./Monitor-Distancia/img_1.jpg" alt="Montagem do monitor de distancia" width="420">
-  <img src="./Monitor-Distancia/img_2.jpg" alt="Sistema em funcionamento" width="420">
-</p>
+Um sistema de monitoramento que usa um sensor ultrassonico para medir a distancia entre o Arduino e um objeto. O resultado e convertido em niveis de seguranca e apresentado no LCD e no display de 7 segmentos.
 
 ### Componentes
 
 - Arduino Uno ou Mega
-- Sensor ultrassônico HC-SR04
+- Sensor ultrassonico HC-SR04
 - Display LCD 16x2
 - Display de 7 segmentos
 - Resistores e fios jumpers
@@ -38,82 +28,38 @@ Um sistema de monitoramento que usa um sensor ultrassônico para medir a distân
 
 ### Funcionamento
 
-O sensor mede a distância em centímetros a cada 500 ms. O resultado é dividido em intervalos de 20 cm:
+O sensor mede a distancia em centimetros a cada 500 ms. As leituras sao divididas em intervalos de 20 cm:
 
-- Distâncias menores ou iguais a 180 cm são exibidas como níveis de segurança no LCD.
-- O display de 7 segmentos mostra o nível correspondente ao intervalo.
-- Acima da faixa monitorada, o ponto pisca e a mensagem `Sem Alvo` é exibida.
-- Alterações de mensagem são enviadas pela porta serial, evitando repetições desnecessárias.
+- Distancias menores ou iguais a 180 cm sao exibidas no LCD e no display de 7 segmentos.
+- Acima da faixa monitorada, o ponto pisca e a mensagem `Sem Alvo` e exibida.
+- Alteracoes de mensagem sao enviadas pela porta serial.
 
-> [Código-fonte](./Monitor-Distancia/src/script.ino) · [Documentação do projeto](./Monitor-Distancia/README.md)
-
-### Comunicação serial
-
-O sketch usa uma taxa de `9600 baud`. As mensagens podem ser consumidas por um script Python, um aplicativo ou outro dispositivo conectado à porta USB.
+> [Codigo-fonte Arduino](./Monitor-Distancia/src/script.ino)
 
 ---
 
 ## 2. Display UEPB
 
-Projeto didático que apresenta as letras `U`, `E`, `P` e `B` em um display de 7 segmentos com quatro dígitos. O exemplo demonstra o mapeamento de segmentos e o acionamento individual dos dígitos.
-
-### Imagens
-
-<p align="center">
-  <img src="./Display-UEPB/circuit.jpg" alt="Circuito do display UEPB" width="520">
-</p>
-
-<p align="center">
-  <img src="./Display-UEPB/img.jpg" alt="Display UEPB em funcionamento" width="420">
-</p>
+Projeto didatico que apresenta as letras `U`, `E`, `P` e `B` em um display de 7 segmentos com quatro digitos.
 
 ### Componentes
 
 - Arduino
-- Display de 7 segmentos, catodo comum ou configuração compatível
+- Display de 7 segmentos
 - Resistores limitadores de corrente
 - Fios e protoboard
 
 ### Funcionamento
 
-Cada letra é definida por uma combinação de segmentos. O código contém o mapeamento dos pinos `a` a `g` e dos quatro dígitos, além da matriz que representa `UEPB`.
+Cada letra e definida por uma combinacao de segmentos. O codigo contem o mapeamento dos pinos `a` a `g`, dos quatro digitos e da matriz que representa `UEPB`.
 
-> [Código-fonte](./Display-UEPB/src/script.ino) · [Documentação do projeto](./Display-UEPB/README.md)
-
-### Observação
-
-A versão original mantém o último caractere ativo no loop principal. Dependendo da polaridade e do tipo do display usado, pode ser necessário ajustar resistores e a lógica de nível alto/baixo dos pinos.
+> [Codigo-fonte Arduino](./Display-UEPB/src/script.ino)
 
 ---
 
 ## 3. Display conectado ao servidor
 
-Sistema que consulta uma mensagem em um banco de dados por meio de uma página PHP e envia o resultado para o Arduino. O microcontrolador exibe o texto em um LCD 16x2.
-
-### Imagens
-
-<p align="center">
-  <img src="./LCD-Servidor-Banco-Dados/circuit.jpg" alt="Circuito do display conectado ao servidor" width="520">
-</p>
-
-<p align="center">
-  <img src="./LCD-Servidor-Banco-Dados/img_1.jpg" alt="String carregada pelo banco de dados" width="420">
-  <img src="./LCD-Servidor-Banco-Dados/img_2.jpg" alt="Sistema em funcionamento" width="420">
-</p>
-
-### Arquitetura
-
-```text
-Banco de dados
-      ↓
-script.php consulta uma tabela e devolve o texto
-      ↓
-script.py lê a resposta via HTTP
-      ↓
-Python envia a mensagem pela porta serial
-      ↓
-Arduino imprime o texto no LCD
-```
+Sistema que consulta uma mensagem em um banco de dados por meio de uma pagina PHP e envia o resultado para o Arduino. O microcontrolador exibe o texto em um LCD 16x2.
 
 ### Componentes
 
@@ -124,68 +70,58 @@ Arduino imprime o texto no LCD
 - Cabo USB
 - Computador com Python
 
-### Como executar
+### Funcionamento
 
-1. Configure o acesso ao banco em `script.php`.
-2. Hospede `script.php` em um servidor PHP acessível pela rede.
-3. Ajuste a URL, a tabela, o identificador e a porta COM em `script.py`.
-4. Instale o suporte serial do Python:
+Um script PHP consulta o banco, um cliente Python recebe a resposta por HTTP e envia a mensagem pela porta serial para o Arduino.
 
-   ```bash
-   pip install pyserial
-   ```
-
-5. Carregue `script.ino` no Arduino e abra a porta em `9600 baud`.
-6. Execute o script de integração:
-
-   ```bash
-   python src/script.py
-   ```
-
-> [Código Arduino](./LCD-Servidor-Banco-Dados/src/script.ino) · [Cliente Python](./LCD-Servidor-Banco-Dados/src/script.py) · [Endpoint PHP](./LCD-Servidor-Banco-Dados/src/script.php) · [Documentação do projeto](./LCD-Servidor-Banco-Dados/README.md)
-
-### Segurança
-
-Os arquivos PHP e Python incluídos são exemplos históricos. Antes de publicar em produção:
-
-- Valide os parâmetros de entrada do PHP e use consultas preparadas.
-- Não exponha credenciais ou URLs administrativas.
-- Use HTTPS para a comunicação com o servidor.
-- Configure tratamento de erros, limite de tamanho da resposta e reconexão serial.
+> [Codigo-fonte Arduino](./LCD-Servidor-Banco-Dados/src/script.ino)
 
 ---
 
-## Organização do repositório
+## 4. Carro autonomo
+
+Chassis com movimentacao dinamica controlada pelo Arduino. O sistema altera aleatoriamente a direcao, ajusta a velocidade pelo potenciometro e usa um sensor ultrassonico para desviar de possiveis colisoes.
+
+### Componentes
+
+- Arduino
+- Chassis Smart Car
+- Dois motores
+- Sensor ultrassonico
+- Potenciometro
+- Botao
+- LEDs frontais, de freio e de seta
+
+### Funcionamento
+
+O carro se movimenta para frente, faz breques ou vira para os lados por intervalos aleatorios. Ao detectar um obstaculo a uma distancia inferior ao limite configurado, ele escolhe uma direcao lateral, desvia e continua o percurso.
+
+> [Codigo-fonte Arduino](./Carro-Autonomo/src/script.ino)
+
+---
+
+## Organizacao do repositorio
 
 ```text
 Projetos-Arduino/
 ├── Monitor-Distancia/
-│   ├── src/script.ino
-│   ├── circuit.jpg
-│   └── img_1.jpg / img_2.jpg
+│   └── src/script.ino
 ├── Display-UEPB/
-│   ├── src/script.ino
-│   ├── circuit.jpg
-│   └── img.jpg
-└── LCD-Servidor-Banco-Dados/
-    ├── src/
-    │   ├── script.ino
-    │   ├── script.py
-    │   └── script.php
-    ├── circuit.jpg
-    └── img_1.jpg / img_2.jpg
+│   └── src/script.ino
+├── LCD-Servidor-Banco-Dados/
+│   └── src/script.ino
+└── Carro-Autonomo/
+    └── src/script.ino
 ```
 
 ## Requisitos comuns
 
 - Arduino IDE
 - Placa Arduino configurada corretamente
-- Biblioteca `LiquidCrystal`
-- Biblioteca `Ultrasonic` no projeto de monitoramento
+- Bibliotecas utilizadas por cada projeto
 - Resistores adequados aos componentes
-- Fonte ou alimentação USB compatível
+- Fonte ou alimentacao USB compativel
 
 ## Aviso de montagem
 
-Confira tensão, polaridade e pinagem antes de energizar os circuitos. Desligue a alimentação ao alterar conexões e use resistores adequados em displays e LEDs. Os projetos usam tamanhos e polaridades de display que podem variar conforme o fabricante.
-
+Confira tensao, polaridade e pinagem antes de energizar os circuitos. Desligue a alimentacao ao alterar conexoes e use resistores adequados em displays e LEDs.
